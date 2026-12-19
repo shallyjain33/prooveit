@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import type { StandResult } from "@/types/extra";
+import { loadReviews, type SavedReview } from "@/lib/reviews";
 import { ErrorBlock, LoadingBlock, MonoTag, ScoreDial, SectionTitle } from "@/components/bits";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +19,7 @@ export function StandView({ onOpenJob }: { onOpenJob: (id: number) => void }) {
   const [res, setRes] = useState<StandResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<unknown>(null);
+  const [reviews] = useState<SavedReview[]>(loadReviews);
 
   useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify(me)); } catch { /* ignore */ }
@@ -59,6 +61,30 @@ export function StandView({ onOpenJob }: { onOpenJob: (id: number) => void }) {
       </aside>
 
       <section aria-live="polite" className="space-y-6">
+        <section className="border border-border bg-card p-5">
+          <SectionTitle index="00" title="Work-sample scores by position" />
+          {reviews.length === 0 ? (
+            <p className="mt-3 text-sm text-muted-foreground">No work samples submitted yet. Finish one from a job's task page to see its score here.</p>
+          ) : (
+            <ul className="mt-3 divide-y divide-border">
+              {reviews.map((r) => (
+                <li key={r.jobId} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3">
+                  <button onClick={() => onOpenJob(r.jobId)} className="min-w-0 flex-1 text-left hover:underline">
+                    <span className="block truncate text-sm font-medium">{r.title}</span>
+                    <span className="text-xs text-muted-foreground">{r.company} · {r.review.sourceLabel} · {new Date(r.finishedAt).toLocaleDateString()}</span>
+                  </button>
+                  <span className="font-mono-data text-sm">{r.review.overall}/100</span>
+                  {r.review.breakdown.length > 0 && (
+                    <span className="w-full font-mono-data text-[11px] text-muted-foreground">
+                      {r.review.breakdown.map((b) => `${b.label} ${b.got}/${b.max}`).join(" · ")}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
         {!res && !loading && !error && (
           <div className="flex min-h-[280px] items-center justify-center border border-dashed border-border bg-card p-10 text-center">
             <p className="max-w-sm text-sm text-muted-foreground">Tell us your skills and experience. We'll benchmark you against your real peer group and the open jobs you fit.</p>

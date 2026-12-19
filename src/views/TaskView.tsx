@@ -3,6 +3,7 @@ import { ArrowLeft, Check, Pause, Play, RotateCcw } from "lucide-react";
 import { api } from "@/lib/api";
 import type { WorkSample } from "@/types";
 import type { Review } from "@/types/extra";
+import { saveReview } from "@/lib/reviews";
 import { ErrorBlock, LoadingBlock, MonoTag, ScoreDial, SectionTitle, SignalBadge } from "@/components/bits";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -52,7 +53,9 @@ export function TaskView({
     setReviewing(true); setReviewErr(null);
     try {
       const review = await api.review({ jobId, notes: log.notes, link: log.link, checks: log.checks, elapsed: log.elapsed });
-      onFinish(sample, { ...log, review, finishedAt: new Date().toISOString() });
+      const finishedAt = new Date().toISOString();
+      saveReview({ jobId, title: sample.title, company: sample.company, review, finishedAt });
+      onFinish(sample, { ...log, review, finishedAt });
     } catch (e) { setReviewErr(e); } finally { setReviewing(false); }
   }
 
