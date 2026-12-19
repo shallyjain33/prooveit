@@ -80,9 +80,20 @@ function endpoint() {
   return /chat\/completions\/?$/.test(u) ? u : u.replace(/\/+$/, "") + "/chat/completions";
 }
 
+
+export async function chat(messages) {
+  const res = await fetch(endpoint(), {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.DIVYAM_API_KEY}` },
+    body: JSON.stringify({ model: process.env.DIVYAM_MODEL || "auto", temperature: 0.4, messages }),
+  });
+  if (!res.ok) throw new Error(`Divyam AI HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  return (await res.json()).choices?.[0]?.message?.content ?? "";
+}
+
 export const divyamConfigured = () => !!(endpoint() && process.env.DIVYAM_API_KEY);
 
-function parseJSON(s) {
+export function parseJSON(s) {
   try { return JSON.parse(s); } catch { /* try extraction */ }
   const m = s.match(/\{[\s\S]*\}/);
   if (m) { try { return JSON.parse(m[0]); } catch { /* ignore */ } }

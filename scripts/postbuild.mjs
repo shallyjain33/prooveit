@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distServer = path.join(root, "dist/server");
 mkdirSync(distServer, { recursive: true });
-for (const f of ["index.mjs", "mcp.mjs", "taskgen.mjs", "stand.mjs", "review.mjs"]) {
+for (const f of ["index.mjs", "mcp.mjs", "taskgen.mjs", "stand.mjs", "review.mjs", "aigen.mjs"]) {
   copyFileSync(path.join(root, "server", f), path.join(distServer, f));
 }
 writeFileSync(

@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { mcpCall } from "./mcp.mjs";
-import { generateWorkSample } from "./taskgen.mjs";
+import { getWorkSample } from "./aigen.mjs";
 import { computeStand } from "./stand.mjs";
 import { reviewSubmission, divyamConfigured } from "./review.mjs";
 
@@ -52,8 +52,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/api/work-sample" && req.method === "GET") {
       const jobId = url.searchParams.get("id");
       const { job, insights } = await fetchJobBundle(jobId);
-      const sample = generateWorkSample(job, insights);
-      return json(res, 200, sample);
+      return json(res, 200, await getWorkSample(job, insights));
     }
 
     if (url.pathname === "/api/stand" && req.method === "POST") {
@@ -70,7 +69,7 @@ const server = http.createServer(async (req, res) => {
       const { jobId, notes, link, checks, elapsed } = await readBody(req);
       if (!jobId) return json(res, 400, { error: "jobId required" });
       const { job, insights } = await fetchJobBundle(jobId);
-      const sample = generateWorkSample(job, insights);
+      const sample = await getWorkSample(job, insights);
       const review = await reviewSubmission(sample, { notes, link, checks }, Math.max(1, Math.round((elapsed || 0) / 60)));
       return json(res, 200, review);
     }

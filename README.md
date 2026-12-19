@@ -30,7 +30,7 @@ npm run dev      # MCP proxy server :8787 + Vite :3000
 npm run build && npm start   # serves dist/ on :8787
 ```
 
-The hirist MCP key ships as a fallback in `server/mcp.mjs`; override with `HIRIST_KEY` env var.
+Set `HIRIST_KEY` (hirist MCP) and optionally `DIVYAM_API_URL`, `DIVYAM_API_KEY`, `DIVYAM_MODEL` (see `.env.example`). On networks that re-sign TLS, run Node with `NODE_OPTIONS=--use-system-ca`.
 Everything is read-only.
 
 ## Stack

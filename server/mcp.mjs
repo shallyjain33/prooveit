@@ -1,6 +1,8 @@
 // Thin client for the hirist MCP (streamable HTTP JSON-RPC).
 const MCP_URL = process.env.HIRIST_MCP_URL || "https://www.hirist.com/hiristTechground/mcp";
-const KEY = process.env.HIRIST_KEY || "tg_44LUgAORTwdcIxTcwUqsmAQuSey_lZIq";
+const KEY = process.env.HIRIST_KEY || "";
+
+if (!KEY) console.error("[prove-it] HIRIST_KEY is not set — hirist MCP calls will fail.");
 
 let nextId = 1;
 
