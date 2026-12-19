@@ -1,0 +1,14 @@
+{
+  "name": "Prove It — test the job, not the JD",
+  "short_name": "Prove It",
+  "description": "Real work samples derived from real hirist job descriptions. JD honesty checks. Where-you-stand application intel.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f0eeed",
+  "theme_color": "#f0eeed",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
